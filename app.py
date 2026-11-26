@@ -520,64 +520,19 @@ with col3:
 
 
 # ============================================================
-# RESERVA (CONSULTA DIRECTA POR WHATSAPP)
+# RESERVA (SOLO BOTÓN DE WHATSAPP)
 # ============================================================
-st.markdown("""
-<section id="reservar" class="section" style="padding-bottom: 10px;">
+url_reserva = whatsapp_url("Hola 👋 Estuve viendo la web de Cabañas Analá y quería consultar disponibilidad para reservar. ¡Gracias!")
+
+st.markdown(f"""
+<section id="reservar" class="section" style="padding-bottom: 40px;">
 <h2>¿Cuándo querés venir?</h2>
 <p class="section-lead">Elegí tus fechas y CONSULTÁ DISPONIBILIDAD POR WHATSAPP</p>
+<div class="wa-result" style="margin-top: 30px;">
+    <a href="{url_reserva}" target="_blank">CONSULTAR POR WHATSAPP 💬</a>
+</div>
 </section>
 """, unsafe_allow_html=True)
-
-hoy = date.today()
-with st.container():
-    # Usamos un contenedor estilizado similar al form o mantenemos el form para conservar el CSS
-    with st.form("form_reserva"):
-        f_col1, f_col2, f_col3 = st.columns(3)
-        with f_col1:
-            entrada = st.date_input(
-                "Llegada",
-                value=hoy + timedelta(days=1),
-                min_value=hoy,
-                format="DD/MM/YYYY",
-            )
-        with f_col2:
-            salida = st.date_input(
-                "Salida",
-                value=hoy + timedelta(days=3),
-                min_value=hoy + timedelta(days=1),
-                format="DD/MM/YYYY",
-            )
-        with f_col3:
-            huespedes = st.selectbox("Huéspedes", [1, 2, 3, 4], index=1)
-
-        # Botón submit oculto o usado para actualizar el enlace si cambian las fechas
-        actualizar = st.form_submit_button("GENERAR CONSULTA PARA WHATSAPP")
-
-    if salida <= entrada:
-        st.error("La fecha de salida debe ser posterior a la de llegada.")
-    else:
-        noches = (salida - entrada).days
-        mensaje_reserva = (
-            f"Hola 👋\n\n"
-            f"Estuve viendo la web de Cabañas Analá y quería consultar disponibilidad para reservar:\n\n"
-            f"📅 Llegada: {entrada.strftime('%d/%m/%Y')}\n"
-            f"📅 Salida: {salida.strftime('%d/%m/%Y')}\n"
-            f"🌙 Noches: {noches}\n"
-            f"👥 Huéspedes: {huespedes}\n\n"
-            f"¡Gracias!"
-        )
-        url_reserva = whatsapp_url(mensaje_reserva)
-
-        st.markdown(f"""
-        <div style="text-align:center; font-size:1.1rem; margin-bottom:15px;">
-            <strong>{entrada.strftime('%d/%m/%Y')} → {salida.strftime('%d/%m/%Y')}</strong><br>
-            <span style="color:#666;">{noches} noche{'s' if noches != 1 else ''} · {huespedes} huésped{'es' if huespedes != 1 else ''}</span>
-        </div>
-        <div class="wa-result">
-            <a href="{url_reserva}" target="_blank">CONSULTAR POR WHATSAPP 💬</a>
-        </div>
-        """, unsafe_allow_html=True)
 # ============================================================
 # UBICACIÓN
 # ============================================================
